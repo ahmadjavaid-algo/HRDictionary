@@ -1,0 +1,66 @@
+<mat-card style="padding: 24px; border-radius: 10px;">
+  <h2 mat-dialog-title style="margin-bottom: 16px;">
+    {{ isEditMode ? 'Edit Interview' : 'Add Interview' }}
+  </h2>
+
+  <form [formGroup]="interviewForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      
+      <!-- Scheduled On -->
+      <mat-form-field appearance="outline">
+        <mat-label>Scheduled On</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="scheduledOn" placeholder="Select date" />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="interviewForm.get('scheduledOn')?.hasError('required')">
+          Scheduled date is required
+        </mat-error>
+      </mat-form-field>
+
+<!-- Scheduled By ID -->
+<mat-form-field appearance="outline">
+  <mat-label>Scheduled By</mat-label>
+  <mat-select
+    formControlName="scheduledById"
+    [compareWith]="compareById">
+    <mat-option *ngFor="let user of users" [value]="user.userId">
+      {{ user.fullName }} ({{ user.email }})
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+      <!-- Interviewers -->
+      <mat-form-field appearance="outline" style="grid-column: span 2;">
+        <mat-label>Interviewers</mat-label>
+        <input matInput formControlName="interviewers" placeholder="Comma-separated names" />
+      </mat-form-field>
+
+      <!-- Feedback -->
+      <mat-form-field appearance="outline" style="grid-column: span 2;">
+        <mat-label>Feedback</mat-label>
+        <textarea matInput formControlName="feedback" placeholder="Optional feedback"></textarea>
+      </mat-form-field>
+
+      <!-- Status -->
+      <mat-form-field appearance="outline" style="grid-column: span 2;">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option value="Scheduled">Scheduled</mat-option>
+          <mat-option value="Completed">Completed</mat-option>
+          <mat-option value="Cancelled">Cancelled</mat-option>
+        </mat-select>
+        <mat-error *ngIf="interviewForm.get('status')?.hasError('required')">
+          Status is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+      <button mat-stroked-button color="warn" type="button" (click)="onCancel()">Cancel</button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="interviewForm.invalid">
+        {{ isEditMode ? 'Update' : 'Save' }}
+      </button>
+    </div>
+  </form>
+</mat-card>

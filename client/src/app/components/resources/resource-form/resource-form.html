@@ -1,0 +1,76 @@
+<mat-card style="padding: 24px; border-radius: 10px;">
+  <h2 mat-dialog-title style="margin-bottom: 16px;">
+    {{ data ? 'Edit' : 'Add' }} Resource
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()" style="display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <mat-form-field appearance="outline">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="fullName" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Age</mat-label>
+        <input matInput type="number" formControlName="age" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Experience (Years)</mat-label>
+        <input matInput type="number" formControlName="experienceYears" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="grid-column: span 2;">
+        <mat-label>Primary Tech Stacks</mat-label>
+        <mat-select formControlName="primaryTechs" multiple>
+          <mat-option *ngFor="let tech of techStacks" [value]="tech.techId">
+            {{ tech.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="grid-column: span 2;">
+        <mat-label>Other Tech Stacks</mat-label>
+        <mat-select formControlName="otherTechs" multiple>
+          <mat-option *ngFor="let tech of techStacks" [value]="tech.techId">
+            {{ tech.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- ✅ New: Questionnaire Assignment -->
+      <mat-form-field appearance="outline" style="grid-column: span 2;">
+        <mat-label>Assign Questionnaires</mat-label>
+        <mat-select formControlName="questionnaireIds" multiple>
+          <mat-option *ngFor="let q of questionnaires" [value]="q.questionnaireId">
+            {{ q.title }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div style="grid-column: span 2;">
+        <label for="resumeFile"><strong>Upload Resume (PDF/DOCX)</strong></label><br />
+        <input
+          type="file"
+          id="resumeFile"
+          (change)="onFileSelected($event)"
+          accept=".pdf,.docx"
+          style="margin-top: 8px;"
+        />
+        <div *ngIf="selectedFileName" style="margin-top: 4px; font-size: 13px; color: #555;">
+          Selected: {{ selectedFileName }}
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+      <button mat-stroked-button color="primary" type="button" (click)="cancel()">Cancel</button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">Save</button>
+    </div>
+  </form>
+</mat-card>

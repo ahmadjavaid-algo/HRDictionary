@@ -1,0 +1,20 @@
+<mat-card style="padding: 24px; border-radius: 10px;">
+  <h2 mat-dialog-title style="margin-bottom: 16px;">
+    {{ mode === 'edit' ? 'Edit Tech Stack' : 'Add Tech Stack' }}
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column; gap: 16px;">
+    <mat-form-field appearance="outline">
+      <mat-label>Technology Name</mat-label>
+      <input matInput formControlName="name" placeholder="Enter tech stack name" />
+      <mat-error *ngIf="form.get('name')?.touched && form.get('name')?.hasError('required')">
+        Name is required
+      </mat-error>
+    </mat-form-field>
+
+    <div style="display: flex; justify-content: flex-end; gap: 12px;">
+      <button mat-stroked-button type="button" (click)="onCancel()">Cancel</button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">Submit</button>
+    </div>
+  </form>
+</mat-card>

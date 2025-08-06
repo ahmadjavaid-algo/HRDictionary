@@ -1,0 +1,33 @@
+<mat-card *ngIf="interviews.length > 0; else noInterviews" class="interview-card">
+  <mat-card-title class="interview-title">Interviews</mat-card-title>
+  <mat-divider></mat-divider>
+
+  <div *ngFor="let interview of interviews" class="interview-item">
+    <div class="interview-row">
+      <div class="interview-main">
+        <div class="interview-meta">
+          <span>{{ interview.scheduledOn | date: 'MMM d, y' }}</span> •
+          <span>{{ interview.scheduledByName }}</span> •
+          <span class="status-tag" [ngClass]="interview.status.toLowerCase()">{{ interview.status }}</span>
+        </div>
+        <div class="interview-details">
+          <div><strong>Interviewers:</strong> {{ interview.interviewers || '—' }}</div>
+          <div><strong>Feedback:</strong> {{ interview.feedback || '—' }}</div>
+        </div>
+      </div>
+      <div class="action-buttons">
+        <button mat-icon-button color="primary" (click)="openEdit(interview)" matTooltip="Edit">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteInterview(interview.interviewId)" matTooltip="Delete">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+    <mat-divider class="divider"></mat-divider>
+  </div>
+</mat-card>
+
+<ng-template #noInterviews>
+  <p class="no-interviews">No interviews available for this resource.</p>
+</ng-template>

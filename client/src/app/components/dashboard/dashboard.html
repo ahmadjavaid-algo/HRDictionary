@@ -1,0 +1,90 @@
+<div class="dashboard-container">
+
+  <!-- Admin-Only Stats Section -->
+  <main class="main-content" *ngIf="isAdmin">
+    <section class="stats">
+      <a
+        *ngFor="let card of statCards"
+        [routerLink]="card.route"
+        class="card stat-card"
+        [@fadeInUp]>
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.value }}</p>
+      </a>
+    </section>
+  </main>
+
+  <!-- Admin-Only Chart Type Control -->
+  <div class="chart-controls" *ngIf="isAdmin">
+    <label for="chartType">Select Chart Type:</label>
+    <select
+      id="chartType"
+      class="chart-dropdown"
+      (change)="onChartTypeChange(chartTypeSelect.value)"
+      #chartTypeSelect>
+      <option value="pie">Pie Chart</option>
+      <option value="doughnut">Donut Chart</option>
+    </select>
+  </div>
+
+  <!-- Admin-Only Charts -->
+  <div class="charts-wrapper" *ngIf="isAdmin">
+    <div class="chart">
+      <h2 class="chart-heading">Tech Stack Overview</h2>
+      <canvas
+        baseChart
+        [data]="{
+          labels: techStackChartLabels,
+          datasets: techStackChartDataset
+        }"
+        [type]="chartType"
+        [options]="chartOptions">
+      </canvas>
+    </div>
+
+    <div class="chart">
+      <h2 class="chart-heading">Experience Distribution</h2>
+      <canvas
+        baseChart
+        [data]="{
+          labels: experienceChartLabels,
+          datasets: experienceChartDataset
+        }"
+        [type]="chartType"
+        [options]="chartOptions">
+      </canvas>
+    </div>
+  </div>
+
+
+<div class="assigned-positions" *ngIf="assignedPositions.length > 0">
+  <h2>🎯 Your Assigned Open Positions</h2>
+
+  <div class="assigned-card" *ngFor="let pos of assignedPositions">
+    <div class="card-header">
+      <div class="team-name">{{ pos.team }}</div>
+      <span class="priority-badge">{{ pos.priority }}</span>
+    </div>
+
+    <p class="description">
+      <strong>Description:</strong>
+      <span *ngIf="pos.jobDescription; else noDesc">{{ pos.jobDescription }}</span>
+      <ng-template #noDesc><em>No description provided.</em></ng-template>
+    </p>
+
+    <div class="meta-info">
+      <span class="status">
+        <i class="material-icons">sync_alt</i>
+        <strong>Status:</strong> {{ pos.status }}
+      </span>
+      <span class="experience">
+        <i class="material-icons">school</i>
+        <strong>Experience:</strong> {{ pos.experienceRequired }}
+      </span>
+    </div>
+  </div>
+</div>
+
+
+
+</div>

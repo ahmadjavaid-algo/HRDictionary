@@ -1,0 +1,26 @@
+# === Angular Client ===
+client/node_modules/
+client/dist/
+client/.angular/
+client/.vscode/
+client/src/environments/environment.ts
+
+# === .NET Server ===
+server/bin/
+server/obj/
+server/.vs/
+server/.vscode/
+server/Uploads/
+server/Migrations/
+
+# Sensitive configs
+server/appsettings.json
+server/appsettings.Development.json
+server/Properties/launchSettings.json
+
+# === OS / Editor Junk ===
+*.user
+*.suo
+*.log
+.DS_Store
+Thumbs.db

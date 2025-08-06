@@ -1,0 +1,128 @@
+<div class="resource-header">
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search resource</mat-label>
+    <input matInput [(ngModel)]="searchTerm" (input)="onSearch()" />
+    <button mat-icon-button *ngIf="searchTerm" matSuffix (click)="searchTerm=''; onSearch()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-form-field>
+
+  <button mat-flat-button class="add-btn" (click)="openForm()">
+    <mat-icon>add</mat-icon>
+    Add Resource
+  </button>
+</div>
+
+<table mat-table [dataSource]="resources" class="mat-elevation-z2 full-width-table" [multiTemplateDataRows]="true">
+
+<!-- Expand/Collapse Icon -->
+<ng-container matColumnDef="expand">
+  <th mat-header-cell *matHeaderCellDef></th>
+  <td mat-cell *matCellDef="let r">
+    <button *ngIf="r.interviewCount > 0" mat-icon-button (click)="toggleExpand(r.id)">
+      <mat-icon>{{ expandedResourceId === r.id ? 'expand_less' : 'expand_more' }}</mat-icon>
+    </button>
+  </td>
+</ng-container>
+
+<!-- Full Name -->
+<ng-container matColumnDef="fullName">
+  <th mat-header-cell *matHeaderCellDef>Full Name</th>
+  <td mat-cell *matCellDef="let r">{{ r.fullName }}</td>
+</ng-container>
+
+<!-- Email -->
+<ng-container matColumnDef="email">
+  <th mat-header-cell *matHeaderCellDef>Email</th>
+  <td mat-cell *matCellDef="let r">{{ r.email }}</td>
+</ng-container>
+
+<!-- Age -->
+<ng-container matColumnDef="age">
+  <th mat-header-cell *matHeaderCellDef>Age</th>
+  <td mat-cell *matCellDef="let r">{{ r.age }}</td>
+</ng-container>
+
+<!-- Experience -->
+<ng-container matColumnDef="experienceYears">
+  <th mat-header-cell *matHeaderCellDef>Experience</th>
+  <td mat-cell *matCellDef="let r">{{ r.experienceYears }}</td>
+</ng-container>
+
+<!-- Interview Count -->
+<ng-container matColumnDef="interviewCount">
+  <th mat-header-cell *matHeaderCellDef>Interviews</th>
+  <td mat-cell *matCellDef="let r">{{ r.interviewCount }}</td>
+</ng-container>
+
+<!-- Primary Techs -->
+<ng-container matColumnDef="primaryTechs">
+  <th mat-header-cell *matHeaderCellDef>Primary Techs</th>
+  <td mat-cell *matCellDef="let r">{{ r.displayPrimaryTechs?.join(', ') }}</td>
+</ng-container>
+
+<!-- Other Techs -->
+<ng-container matColumnDef="otherTechs">
+  <th mat-header-cell *matHeaderCellDef>Other Techs</th>
+  <td mat-cell *matCellDef="let r">{{ r.displayOtherTechs?.join(', ') }}</td>
+</ng-container>
+
+<!-- Resume -->
+<ng-container matColumnDef="resume">
+  <th mat-header-cell *matHeaderCellDef>Resume</th>
+  <td mat-cell *matCellDef="let r">
+    <button *ngIf="r.resumePath" mat-icon-button color="primary" (click)="downloadResume(r)">
+      <mat-icon>description</mat-icon>
+    </button>
+  </td>
+</ng-container>
+
+<!-- Actions -->
+<!-- Actions -->
+<ng-container matColumnDef="actions">
+  <th mat-header-cell *matHeaderCellDef>Actions</th>
+  <td mat-cell *matCellDef="let r">
+    <button mat-icon-button class="edit-btn" (click)="openForm(r)">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button mat-icon-button class="delete-btn" (click)="deleteResource(r)">
+      <mat-icon>delete</mat-icon>
+    </button>
+    <button mat-icon-button color="primary" (click)="openInterviewForm(r.id)">
+      <mat-icon>add</mat-icon>
+    </button>
+
+    <!-- 👁️ New View Assigned Questionnaires Button -->
+    <button mat-icon-button color="accent" (click)="viewAssignedQuestionnaires(r.id)">
+      <mat-icon>visibility</mat-icon>
+    </button>
+  </td>
+</ng-container>
+
+<!-- Expanded Row -->
+<ng-container matColumnDef="expandedDetail">
+  <td [attr.colspan]="displayedColumns.length" *matCellDef="let r">
+    <div *ngIf="expandedResourceId === r.id" class="expanded-wrapper">
+      <app-interview-list [resourceId]="r.id"></app-interview-list>
+    </div>
+  </td>
+</ng-container>
+
+<!-- Header + Data Rows -->
+<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+<tr
+  mat-row
+  *matRowDef="let row; columns: ['expandedDetail']"
+  class="expanded-row"
+  [hidden]="expandedResourceId !== row.id"
+></tr>
+
+</table>
+
+<mat-paginator
+  [length]="totalItems"
+  [pageSize]="pageSize"
+  [pageSizeOptions]="[5, 10, 20]"
+  (page)="onPageChange($event)">
+</mat-paginator>

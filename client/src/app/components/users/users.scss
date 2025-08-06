@@ -1,0 +1,60 @@
+.user-header {
+display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  .search-field {
+    flex: 1;
+    max-width: 300px;
+    min-width: 250px;
+    height: 40px;
+    mat-form-field {
+      width: 100%;
+    }
+  }
+
+  .add-btn {
+    background-color: #6b46c1;
+    color: white;
+    font-weight: 500;
+    padding: 0 16px;
+    margin-top: 20px;
+    mat-icon {
+      margin-right: 4px;
+    }
+
+    &:hover {
+      background-color: #5a37aa;
+    }
+  }
+}
+
+.full-width-table {
+  width: 100%;
+
+  th {
+    font-weight: bold;
+  }
+
+  td, th {
+    padding: 12px 8px;
+    text-align: left;
+  }
+
+  .edit-btn {
+    color: #6b46c1;
+    &:hover {
+      background-color: rgba(107, 70, 193, 0.1);
+    }
+  }
+
+  .delete-btn {
+    color: #e53935;
+    &:hover {
+      background-color: rgba(229, 57, 53, 0.1);
+    }
+  }
+}

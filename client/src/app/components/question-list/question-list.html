@@ -1,0 +1,72 @@
+<div *ngIf="questions.length === 0">
+  <p style="margin-top: 12px; color: gray;">No questions added yet.</p>
+</div>
+
+<div *ngIf="questions.length > 0">
+  <h3>Questions ({{ questions.length }})</h3>
+
+  <div *ngFor="let q of questions" class="question-card">
+    
+    <div class="question-header">
+      <div class="question-text">
+        <strong>{{ q.order }}.</strong> {{ q.text }}
+        <span class="type-label">({{ q.type }})</span>
+      </div>
+      <div class="question-actions" *ngIf="!resourceId">
+        <button mat-icon-button color="primary" (click)="openEditForm(q)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteQuestion(q.questionId)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+
+  
+    <div *ngIf="!resourceId && q.type === 'Checkbox' && q.options.length > 0" class="options-list">
+      <ul>
+        <li *ngFor="let opt of q.options">
+          {{ opt.text }} <span *ngIf="opt.isCorrect" style="color: green;">✔</span>
+        </li>
+      </ul>
+    </div>
+
+ 
+    <div *ngIf="resourceId" class="response-input">
+     
+<textarea
+  *ngIf="q.type === 'Text'"
+  [ngModel]="responses[q.questionId]?.answerText"
+  (ngModelChange)="onTextResponseChange(q.questionId, $event)"
+  rows="2"
+  placeholder="Type your answer"
+  class="response-box">
+</textarea>
+
+
+<mat-radio-group
+  *ngIf="q.type === 'Boolean'"
+  [ngModel]="responses[q.questionId]?.answerText"
+  (ngModelChange)="onBooleanResponseChange(q.questionId, $event)"
+  class="boolean-radio-group">
+  <mat-radio-button [value]="'true'">Yes</mat-radio-button>
+  <mat-radio-button [value]="'false'">No</mat-radio-button>
+</mat-radio-group>
+
+    
+      <div *ngIf="q.type === 'Checkbox' && q.options.length > 0">
+        <div *ngFor="let opt of q.options">
+          <mat-checkbox
+            [checked]="responses[q.questionId]?.selectedOptionIds?.includes(opt.optionId)"
+            (change)="onCheckboxChange(q.questionId, opt.optionId, $event.checked)">
+            {{ opt.text }}
+          </mat-checkbox>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="resourceId" class="submit-wrapper">
+    <button mat-flat-button color="primary" (click)="submitAll()">Submit All Responses</button>
+  </div>
+</div>

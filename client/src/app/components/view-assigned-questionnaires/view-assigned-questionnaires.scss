@@ -1,0 +1,26 @@
+.dialog-content {
+  min-width: 360px;
+  max-width: 500px;
+}
+.expanded-wrapper {
+  padding: 12px 24px;
+  background: #fafafa;
+  border-left: 2px solid #ccc;
+}
+.mat-list-item {
+  .mat-list-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .title-line {
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  .secondary-line {
+    font-size: 13px;
+    color: gray;
+  }
+}

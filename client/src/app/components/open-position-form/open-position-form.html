@@ -1,0 +1,67 @@
+<mat-card style="padding: 24px; border-radius: 10px;">
+  <h2 mat-dialog-title style="margin-bottom: 16px;">
+    {{ data ? 'Edit' : 'Add' }} Open Position
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()" style="display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Experience Required</mat-label>
+        <input matInput formControlName="experienceRequired" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Team</mat-label>
+        <input matInput formControlName="team" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="grid-column: span 2;">
+        <mat-label>Job Description</mat-label>
+        <textarea matInput rows="3" formControlName="jobDescription"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Priority</mat-label>
+        <mat-select formControlName="priority">
+          <mat-option value="NORMAL">NORMAL</mat-option>
+          <mat-option value="URGENT">URGENT</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option value="OPEN">Open</mat-option>
+          <mat-option value="HOLD">Hold</mat-option>
+          <mat-option value="CLOSE">Closed</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+<mat-form-field appearance="outline" style="grid-column: span 2;">
+  <mat-label>Assign To</mat-label>
+  <mat-select formControlName="assignedTo">
+    <mat-option *ngFor="let user of assignedUsers" [value]="user.userId">
+      {{ user.fullName }}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+      <mat-form-field appearance="outline" style="grid-column: span 2;">
+        <mat-label>Technologies</mat-label>
+        <mat-select formControlName="techIds" multiple>
+          <mat-option *ngFor="let tech of techStacks" [value]="tech.techId">
+            {{ tech.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+      <button mat-stroked-button color="primary" type="button" (click)="cancel()">Cancel</button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">Save</button>
+    </div>
+  </form>
+</mat-card>

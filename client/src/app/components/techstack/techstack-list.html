@@ -1,0 +1,51 @@
+<div class="resource-header">
+  <!-- Search Field -->
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search tech stack</mat-label>
+    <input matInput [(ngModel)]="searchTerm" (input)="onSearch()" />
+    <button mat-icon-button *ngIf="searchTerm" matSuffix (click)="searchTerm=''; onSearch()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-form-field>
+
+  <!-- Add Button -->
+  <button mat-flat-button class="add-btn" (click)="openCreate()">
+    <mat-icon>add</mat-icon>
+    Add Tech Stack
+  </button>
+</div>
+
+<!-- Table -->
+<table mat-table [dataSource]="filteredTechs" class="mat-elevation-z2 full-width-table">
+
+  <!-- Name Column -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef style="width: 80%;">Name</th>
+    <td mat-cell *matCellDef="let tech" style="width: 80%;">{{ tech.name }}</td>
+  </ng-container>
+
+  <!-- Actions Column -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef style="width: 20%; text-align: right;">Actions</th>
+    <td mat-cell *matCellDef="let tech" style="width: 20%; text-align: right;">
+      <button mat-icon-button class="edit-btn" (click)="openEdit(tech)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button class="delete-btn" (click)="deleteTech(tech)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+
+<!-- Paginator -->
+<mat-paginator
+  [length]="totalItems"
+  [pageSize]="pageSize"
+  [pageSizeOptions]="[5, 10, 20]"
+  (page)="onPageChange($event)">
+</mat-paginator>
